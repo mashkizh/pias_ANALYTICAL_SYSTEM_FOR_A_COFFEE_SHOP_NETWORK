@@ -1,0 +1,16 @@
+apiVersion: 1
+datasources:
+  - name: Coffee PostgreSQL
+    type: postgres
+    uid: coffee-postgres
+    access: proxy
+    url: postgres:5432
+    user: coffee_user
+    secureJsonData:
+      password: coffee_pass
+    jsonData:
+      database: coffee_ias
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: false
+    isDefault: true

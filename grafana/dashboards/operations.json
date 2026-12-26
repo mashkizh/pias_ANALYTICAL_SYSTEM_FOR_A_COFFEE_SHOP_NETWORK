@@ -1,0 +1,83 @@
+{
+  "id": null,
+  "uid": "coffee-operations",
+  "title": "Сеть кофеен — операционный контроль",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "table",
+      "title": "Остатки ниже минимального уровня",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "coffee-postgres"
+      },
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "SELECT c.cafe_name, i.ingredient_name, v.quantity_on_hand, i.min_stock FROM operational.inventory v JOIN operational.cafes c USING(cafe_id) JOIN operational.ingredients i USING(ingredient_id) WHERE v.quantity_on_hand < i.min_stock ORDER BY c.cafe_name;",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "Последние списания",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "coffee-postgres"
+      },
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "SELECT w.writeoff_datetime,c.cafe_name,i.ingredient_name,w.quantity,i.unit,w.reason FROM operational.writeoffs w JOIN operational.cafes c USING(cafe_id) JOIN operational.ingredients i USING(ingredient_id) ORDER BY w.writeoff_datetime DESC LIMIT 50;",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Число продаж по часам",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "coffee-postgres"
+      },
+      "targets": [
+        {
+          "format": "time_series",
+          "rawSql": "SELECT date_trunc('hour',o.order_datetime) AS time, COUNT(DISTINCT o.order_id) AS orders FROM operational.orders o WHERE o.order_status='Оплачен' GROUP BY 1 ORDER BY 1;",
+          "refId": "A"
+        }
+      ]
+    }
+  ],
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  }
+}
