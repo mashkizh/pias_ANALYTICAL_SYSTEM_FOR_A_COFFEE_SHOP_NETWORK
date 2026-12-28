@@ -1,0 +1,725 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<archimate:ArchimateModel xmlns:archimate="http://www.archimatetool.com/archimate" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="ИАС сети кофеен — архитектурная модель" id="id-c16b7ee10e27474793d15578" version="4.6.0">
+  <archimate:folder name="Strategy" id="id-35f6c479ca164ba3943cd6bb" type="strategy">
+    <archimate:element xsi:type="archimate:Goal" name="Повышение эффективности сети кофеен" id="G-01">
+      <archimate:documentation>Цель: принимать управленческие решения на основе консолидированных данных.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:Goal" name="Рост выручки и маржинальности" id="G-02">
+      <archimate:documentation>Цель аналитики продаж, ассортимента и закупок.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:Goal" name="Снижение потерь и дефицита запасов" id="G-03">
+      <archimate:documentation>Сопоставление остатков, списаний и прогноза спроса.</archimate:documentation>
+    </archimate:element>
+  </archimate:folder>
+  <archimate:folder name="Business" id="id-ba223564d56b446bb3421d22" type="business">
+    <archimate:element xsi:type="archimate:BusinessActor" name="Клиент" id="BA-01">
+      <archimate:documentation>Покупатель продукции, участник программы лояльности или гость.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessActor" name="Бариста / кассир" id="BA-02">
+      <archimate:documentation>Принимает заказ и регистрирует продажу.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessActor" name="Администратор кофейни" id="BA-03">
+      <archimate:documentation>Контролирует работу точки, персонал и остатки.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessActor" name="Менеджер по закупкам" id="BA-04">
+      <archimate:documentation>Планирует закупки и взаимодействует с поставщиками.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessActor" name="Аналитик данных" id="BA-05">
+      <archimate:documentation>Формирует отчёты, анализирует спрос и показатели.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessActor" name="Руководство сети" id="BA-06">
+      <archimate:documentation>Использует аналитику для управленческих решений.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessActor" name="Поставщик" id="BA-07">
+      <archimate:documentation>Поставляет сырьё и расходные материалы.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessActor" name="Маркетолог" id="BA-08">
+      <archimate:documentation>Анализирует клиентские сегменты и программу лояльности.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessRole" name="Операционное управление" id="BR-01">
+      <archimate:documentation>Организация ежедневной работы кофеен.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessRole" name="Аналитическое управление" id="BR-02">
+      <archimate:documentation>Анализ показателей и подготовка рекомендаций.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessProcess" name="Обслуживание клиентов и продажа продукции" id="BP-01">
+      <archimate:documentation>Приём заказа, оформление продажи, выдача готовой продукции и чека.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessProcess" name="Управление запасами и закупками" id="BP-02">
+      <archimate:documentation>Контроль остатков, заявок, поставок, приёмки и списаний.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessProcess" name="Управление программой лояльности" id="BP-03">
+      <archimate:documentation>Ведение клиентских данных, начисление бонусов, сегментация и предложения.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessProcess" name="Сбор и анализ данных" id="BP-04">
+      <archimate:documentation>Сбор операционных данных, ETL, расчёт показателей и аналитика.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessProcess" name="Управление персоналом и точками сети" id="BP-05">
+      <archimate:documentation>Планирование смен, оценка эффективности точек и сотрудников.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessService" name="Обслуживание и продажа" id="BS-01">
+      <archimate:documentation>Сервис обслуживания клиентов сети кофеен.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessService" name="Аналитическая отчётность" id="BS-02">
+      <archimate:documentation>Отчёты и дашборды для руководства и аналитиков.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessService" name="Управление запасами" id="BS-03">
+      <archimate:documentation>Сервис контроля остатков и закупок.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessObject" name="Заказ клиента" id="BO-01">
+      <archimate:documentation>Сведения о заказе, составе и способе оплаты.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessObject" name="Продажа и чек" id="BO-02">
+      <archimate:documentation>Данные транзакции и позиции заказа.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessObject" name="Каталог продукции" id="BO-03">
+      <archimate:documentation>Продукты, категории, цены, размеры и сезонность.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessObject" name="Клиентский профиль" id="BO-04">
+      <archimate:documentation>Клиент, дата регистрации и уровень лояльности.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessObject" name="Складские остатки" id="BO-05">
+      <archimate:documentation>Количество ингредиентов и минимальный уровень.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessObject" name="Закупка и поставка" id="BO-06">
+      <archimate:documentation>Заявки, заказы поставщикам и акты приёмки.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessObject" name="Списание" id="BO-07">
+      <archimate:documentation>Факт списания ингредиента, количество и причина.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:BusinessObject" name="Смены и KPI персонала" id="BO-08">
+      <archimate:documentation>Графики работы и показатели эффективности.</archimate:documentation>
+    </archimate:element>
+  </archimate:folder>
+  <archimate:folder name="Application" id="id-972cfcd9a9ae42de993e5161" type="application">
+    <archimate:element xsi:type="archimate:ApplicationComponent" name="Монолитное приложение ИАС" id="AC-01">
+      <archimate:documentation>Единое приложение: интерфейс, бизнес-логика и доступ к данным.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ApplicationComponent" name="Streamlit — веб-интерфейс" id="AC-02">
+      <archimate:documentation>Главная, продажи, каталог, клиенты, склад, аналитика и конструктор запросов.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ApplicationComponent" name="Python — бизнес-логика" id="AC-03">
+      <archimate:documentation>Обработка операций и выполнение прикладных сценариев.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ApplicationComponent" name="SQLAlchemy / psycopg2" id="AC-04">
+      <archimate:documentation>Доступ к PostgreSQL и параметризованные SQL-запросы.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ApplicationComponent" name="ETL-модуль Python + pandas" id="AC-05">
+      <archimate:documentation>Извлечение операционных данных, преобразование и загрузка в аналитическую схему.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ApplicationComponent" name="Grafana" id="AC-06">
+      <archimate:documentation>Дополнительные управленческий и операционный дашборды.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ApplicationComponent" name="Модуль аналитических запросов" id="AC-07">
+      <archimate:documentation>Конструктор показателя, группировки, периода, фильтров и формата результата.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ApplicationComponent" name="Модуль продаж" id="AC-08">
+      <archimate:documentation>Регистрация заказов и позиций продаж.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ApplicationComponent" name="Модуль каталога и клиентов" id="AC-09">
+      <archimate:documentation>Просмотр ассортимента и клиентской базы.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ApplicationComponent" name="Модуль складского учёта" id="AC-10">
+      <archimate:documentation>Просмотр остатков ингредиентов и истории списаний.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ApplicationComponent" name="Модуль лояльности" id="AC-11">
+      <archimate:documentation>Клиентские уровни и статистика программы лояльности.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ApplicationComponent" name="Модуль отчётности" id="AC-12">
+      <archimate:documentation>Расчёт и визуализация показателей сети.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ApplicationService" name="Веб-доступ к функциям ИАС" id="ASV-01">
+      <archimate:documentation>Пользовательский доступ к функциям через браузер.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ApplicationService" name="Сервис регистрации продаж" id="ASV-02">
+      <archimate:documentation>Создание заказа и позиций продажи.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ApplicationService" name="Сервис аналитических отчётов" id="ASV-03">
+      <archimate:documentation>Формирование показателей, графиков и таблиц.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ApplicationService" name="Сервис складских данных" id="ASV-04">
+      <archimate:documentation>Предоставление данных об остатках и списаниях.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ApplicationService" name="Сервис выгрузки CSV" id="ASV-05">
+      <archimate:documentation>Экспорт результатов аналитического запроса.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:DataObject" name="Операционные данные — продажи" id="DO-01">
+      <archimate:documentation>Заказы и позиции продаж, включая кофейню, продукт, клиента, количество и оплату.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:DataObject" name="Операционные данные — каталог" id="DO-02">
+      <archimate:documentation>Продукция, категории, цены, размеры, сезонные признаки.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:DataObject" name="Операционные данные — клиенты" id="DO-03">
+      <archimate:documentation>Клиенты, регистрация и уровень лояльности.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:DataObject" name="Операционные данные — склад" id="DO-04">
+      <archimate:documentation>Ингредиенты, остатки, минимальные уровни и списания.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:DataObject" name="Операционные данные — закупки" id="DO-05">
+      <archimate:documentation>Поставщики, заявки, заказы и приёмка.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:DataObject" name="Хранилище analytics — звёздная схема" id="DO-06">
+      <archimate:documentation>Аналитическая схема с таблицей фактов продаж и измерениями.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:DataObject" name="analytics.fact_sales" id="DO-07">
+      <archimate:documentation>Факты продажных позиций, загружаемые ETL.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:DataObject" name="dim_date" id="DO-08">
+      <archimate:documentation>Измерение даты: день, месяц, сезон и календарные атрибуты.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:DataObject" name="dim_cafe" id="DO-09">
+      <archimate:documentation>Измерение кофейни.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:DataObject" name="dim_product" id="DO-10">
+      <archimate:documentation>Измерение продукта.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:DataObject" name="dim_customer" id="DO-11">
+      <archimate:documentation>Измерение клиента.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:DataObject" name="Аналитические результаты" id="DO-12">
+      <archimate:documentation>Выручка, количество продаж, заказы, средний чек, сезонность и сегменты.</archimate:documentation>
+    </archimate:element>
+  </archimate:folder>
+  <archimate:folder name="Technology &amp; Physical" id="id-4aef9826f8d4422bb0e09ea9" type="technology">
+    <archimate:element xsi:type="archimate:Device" name="Рабочее устройство пользователя" id="TN-01">
+      <archimate:documentation>Компьютер или мобильное устройство с браузером.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:SystemSoftware" name="Браузер пользователя" id="TS-01">
+      <archimate:documentation>Отображение веб-интерфейса Streamlit.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:Node" name="Сервер приложения" id="TN-02">
+      <archimate:documentation>Среда выполнения монолитного Python-приложения.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:Node" name="Сервер базы данных" id="TN-03">
+      <archimate:documentation>Размещение PostgreSQL.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:Node" name="Сервер мониторинга" id="TN-04">
+      <archimate:documentation>Размещение Grafana.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:SystemSoftware" name="Ubuntu Linux" id="TS-02">
+      <archimate:documentation>Операционная система учебного развёртывания.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:SystemSoftware" name="Docker Compose" id="TS-03">
+      <archimate:documentation>Запуск PostgreSQL и Grafana в контейнерах.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:SystemSoftware" name="PostgreSQL" id="TS-04">
+      <archimate:documentation>Единая реляционная СУБД со схемами operational и analytics.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:SystemSoftware" name="Python 3.10+" id="TS-05">
+      <archimate:documentation>Среда выполнения бизнес-логики и ETL.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:SystemSoftware" name="Grafana Runtime" id="TS-06">
+      <archimate:documentation>Среда визуализации управленческих панелей.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:Artifact" name="Streamlit-приложение" id="AR-01">
+      <archimate:documentation>Развёртываемый артефакт веб-приложения.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:Artifact" name="SQL-схема PostgreSQL" id="AR-02">
+      <archimate:documentation>Структура operational и analytics.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:Artifact" name="ETL-скрипт" id="AR-03">
+      <archimate:documentation>Скрипт загрузки данных из operational в analytics.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:Artifact" name="Конфигурация Grafana" id="AR-04">
+      <archimate:documentation>Настройки двух дашбордов.</archimate:documentation>
+    </archimate:element>
+  </archimate:folder>
+  <archimate:folder name="Motivation" id="id-6b76850ac70947e684ff858a" type="motivation">
+    <archimate:element xsi:type="archimate:Stakeholder" name="Руководство сети" id="ST-01">
+      <archimate:documentation>Пользователь сводной управленческой аналитики.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:Driver" name="Необходимость централизованной аналитики" id="DR-01">
+      <archimate:documentation>Разрозненные данные касс, склада и CRM должны быть объединены.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:Assessment" name="Ограниченный масштаб сети" id="AS-01">
+      <archimate:documentation>Для учебного сценария подходит единое монолитное приложение.</archimate:documentation>
+    </archimate:element>
+  </archimate:folder>
+  <archimate:folder name="Implementation &amp; Migration" id="id-3ec71da1428546a38d9c671a" type="implementation_migration">
+    <archimate:element xsi:type="archimate:WorkPackage" name="Развёртывание инфраструктуры" id="WP-01">
+      <archimate:documentation>Подготовка Ubuntu, Docker Compose, PostgreSQL и Grafana.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:WorkPackage" name="Разработка монолитного приложения" id="WP-02">
+      <archimate:documentation>Реализация Streamlit-интерфейса и бизнес-логики.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:WorkPackage" name="Построение аналитического контура" id="WP-03">
+      <archimate:documentation>Создание звёздной схемы и ETL на Python + pandas.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:Deliverable" name="Рабочий веб-прототип ИАС" id="DL-01">
+      <archimate:documentation>Локальный сайт с операционными и аналитическими разделами.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:Deliverable" name="Аналитическая витрина продаж" id="DL-02">
+      <archimate:documentation>Заполненная analytics.fact_sales и измерения.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:Deliverable" name="Два дашборда Grafana" id="DL-03">
+      <archimate:documentation>Дашборд руководителя и дашборд операционного контроля.</archimate:documentation>
+    </archimate:element>
+  </archimate:folder>
+  <archimate:folder name="Other" id="id-e07b1442de6442cb8d9be0e0" type="other" />
+  <archimate:folder name="Relations" id="id-ca43dfa245794389af0061f5" type="relations">
+    <archimate:element xsi:type="archimate:AssociationRelationship" id="rel-5099d8616a2a4a158513" source="ST-01" target="G-01" />
+    <archimate:element xsi:type="archimate:AssociationRelationship" id="rel-39e0dba8a7b0409c9829" source="DR-01" target="G-01" />
+    <archimate:element xsi:type="archimate:AssociationRelationship" id="rel-12fa959f90d14c3da943" source="AS-01" target="G-01" />
+    <archimate:element xsi:type="archimate:AssociationRelationship" id="rel-dc93a7669da94e2188c2" source="G-01" target="G-02" />
+    <archimate:element xsi:type="archimate:AssociationRelationship" id="rel-2f71c0df9b3d41bcb07a" source="G-01" target="G-03" />
+    <archimate:element xsi:type="archimate:AssignmentRelationship" id="rel-43e197470d144f059436" source="BA-02" target="BR-01" />
+    <archimate:element xsi:type="archimate:AssignmentRelationship" id="rel-08c3598244b747629bca" source="BA-03" target="BR-01" />
+    <archimate:element xsi:type="archimate:AssignmentRelationship" id="rel-b2bee76b84cc441f8b18" source="BA-05" target="BR-02" />
+    <archimate:element xsi:type="archimate:AssignmentRelationship" id="rel-54e696acb57b4200b295" source="BA-06" target="BR-02" />
+    <archimate:element xsi:type="archimate:AssignmentRelationship" id="rel-2818bd534ec04670b13f" source="BA-08" target="BR-02" />
+    <archimate:element xsi:type="archimate:AssignmentRelationship" id="rel-b062ccf1cf874aa8aa12" source="BA-01" target="BP-01" />
+    <archimate:element xsi:type="archimate:AssignmentRelationship" id="rel-b20b2b6a77894b8aa406" source="BA-02" target="BP-01" />
+    <archimate:element xsi:type="archimate:AssignmentRelationship" id="rel-e9e10c2c497743d8836f" source="BA-03" target="BP-02" />
+    <archimate:element xsi:type="archimate:AssignmentRelationship" id="rel-33db1b9157a343f5ba29" source="BA-04" target="BP-02" />
+    <archimate:element xsi:type="archimate:AssignmentRelationship" id="rel-11275ecd03ac4ee7aa74" source="BA-07" target="BP-02" />
+    <archimate:element xsi:type="archimate:AssignmentRelationship" id="rel-92be21f32e6249009c52" source="BA-08" target="BP-03" />
+    <archimate:element xsi:type="archimate:AssignmentRelationship" id="rel-1b1bbf2a0a684ef2b784" source="BA-05" target="BP-04" />
+    <archimate:element xsi:type="archimate:AssignmentRelationship" id="rel-e99f81d31183418d8594" source="BA-06" target="BP-04" />
+    <archimate:element xsi:type="archimate:AssignmentRelationship" id="rel-3d9a3254f82c4ff2b925" source="BA-03" target="BP-05" />
+    <archimate:element xsi:type="archimate:RealizationRelationship" id="rel-11f0e26dd71941dbad1c" source="BP-01" target="BS-01" />
+    <archimate:element xsi:type="archimate:RealizationRelationship" id="rel-573b9e9c8fdf45cd89e9" source="BP-02" target="BS-03" />
+    <archimate:element xsi:type="archimate:RealizationRelationship" id="rel-d897d4a14fe94305b205" source="BP-04" target="BS-02" />
+    <archimate:element xsi:type="archimate:AccessRelationship" id="rel-9b6f1cd54ccc4d3a859e" source="BP-01" target="BO-01" />
+    <archimate:element xsi:type="archimate:AccessRelationship" id="rel-b8c6902227f44fd2ab3b" source="BP-01" target="BO-02" />
+    <archimate:element xsi:type="archimate:AccessRelationship" id="rel-cd0be85e6d2b41749515" source="BP-01" target="BO-03" />
+    <archimate:element xsi:type="archimate:AccessRelationship" id="rel-10cc2f0e4466490a8f1f" source="BP-02" target="BO-05" />
+    <archimate:element xsi:type="archimate:AccessRelationship" id="rel-2f1348af89fa41bebcd4" source="BP-02" target="BO-06" />
+    <archimate:element xsi:type="archimate:AccessRelationship" id="rel-738a9a41984341859f90" source="BP-02" target="BO-07" />
+    <archimate:element xsi:type="archimate:AccessRelationship" id="rel-232653be557e4e2b8984" source="BP-03" target="BO-04" />
+    <archimate:element xsi:type="archimate:AccessRelationship" id="rel-ecfc2c326c064ed282a4" source="BP-05" target="BO-08" />
+    <archimate:element xsi:type="archimate:RealizationRelationship" id="rel-147d24bc340d40be959a" source="AC-01" target="ASV-01" />
+    <archimate:element xsi:type="archimate:RealizationRelationship" id="rel-80da0098b6fc445dab2c" source="AC-08" target="ASV-02" />
+    <archimate:element xsi:type="archimate:RealizationRelationship" id="rel-78e316ea8a7843419d0b" source="AC-12" target="ASV-03" />
+    <archimate:element xsi:type="archimate:RealizationRelationship" id="rel-d7dbc697fda44ef2adb5" source="AC-10" target="ASV-04" />
+    <archimate:element xsi:type="archimate:RealizationRelationship" id="rel-5eead1ae7e45411397b1" source="AC-07" target="ASV-05" />
+    <archimate:element xsi:type="archimate:CompositionRelationship" id="rel-73dd8fd3764d4b298732" source="AC-01" target="AC-02" />
+    <archimate:element xsi:type="archimate:CompositionRelationship" id="rel-dff4fbf42fdd4b099df3" source="AC-01" target="AC-03" />
+    <archimate:element xsi:type="archimate:CompositionRelationship" id="rel-bae2c481582c4fc884be" source="AC-01" target="AC-04" />
+    <archimate:element xsi:type="archimate:CompositionRelationship" id="rel-b448577572524426a22c" source="AC-01" target="AC-05" />
+    <archimate:element xsi:type="archimate:CompositionRelationship" id="rel-18499b930b5a4d969327" source="AC-03" target="AC-07" />
+    <archimate:element xsi:type="archimate:CompositionRelationship" id="rel-f3b71eda1bf74d99b08c" source="AC-03" target="AC-08" />
+    <archimate:element xsi:type="archimate:CompositionRelationship" id="rel-f565ff03fcb144e98057" source="AC-03" target="AC-09" />
+    <archimate:element xsi:type="archimate:CompositionRelationship" id="rel-8bd9b1b6db364f968b73" source="AC-03" target="AC-10" />
+    <archimate:element xsi:type="archimate:CompositionRelationship" id="rel-c6f4c164ad9c444ebb0e" source="AC-03" target="AC-11" />
+    <archimate:element xsi:type="archimate:CompositionRelationship" id="rel-e8d787a6d0814e039ec7" source="AC-03" target="AC-12" />
+    <archimate:element xsi:type="archimate:CompositionRelationship" id="rel-5b43eff3c87d450b945e" source="AC-12" target="AC-06" />
+    <archimate:element xsi:type="archimate:ServingRelationship" id="rel-ffe1d174c53e49de930b" source="ASV-01" target="BA-02" />
+    <archimate:element xsi:type="archimate:ServingRelationship" id="rel-692028a17e1f463497a0" source="ASV-01" target="BA-03" />
+    <archimate:element xsi:type="archimate:ServingRelationship" id="rel-56138f25e03242e1ae0d" source="ASV-01" target="BA-05" />
+    <archimate:element xsi:type="archimate:ServingRelationship" id="rel-c084a212042b4f41ba3e" source="ASV-01" target="BA-06" />
+    <archimate:element xsi:type="archimate:ServingRelationship" id="rel-b189a981214f4bb78198" source="ASV-02" target="BP-01" />
+    <archimate:element xsi:type="archimate:ServingRelationship" id="rel-aa40ddd6ad3e4a1bbd71" source="ASV-03" target="BP-04" />
+    <archimate:element xsi:type="archimate:ServingRelationship" id="rel-336ef2c058a84407ab42" source="ASV-04" target="BP-02" />
+    <archimate:element xsi:type="archimate:AccessRelationship" id="rel-0340f8970a754e2a8b8f" source="AC-08" target="DO-01" />
+    <archimate:element xsi:type="archimate:AccessRelationship" id="rel-9caf0d47bcac4d38b37e" source="AC-09" target="DO-02" />
+    <archimate:element xsi:type="archimate:AccessRelationship" id="rel-1343a2c7ae3144f9abdf" source="AC-09" target="DO-03" />
+    <archimate:element xsi:type="archimate:AccessRelationship" id="rel-1291cdc8bf3b4f20ad02" source="AC-10" target="DO-04" />
+    <archimate:element xsi:type="archimate:AccessRelationship" id="rel-750b4b3dfb0942cfb56b" source="AC-10" target="DO-05" />
+    <archimate:element xsi:type="archimate:AccessRelationship" id="rel-372d36c6229547538994" source="AC-11" target="DO-03" />
+    <archimate:element xsi:type="archimate:AccessRelationship" id="rel-b31df9ffac0348bc9312" source="AC-12" target="DO-12" />
+    <archimate:element xsi:type="archimate:AccessRelationship" id="rel-bd608f3f2a7e4e0eb443" source="AC-07" target="DO-12" />
+    <archimate:element xsi:type="archimate:AccessRelationship" id="rel-429d8adfcc184854a8eb" source="AC-05" target="DO-06" />
+    <archimate:element xsi:type="archimate:AccessRelationship" id="rel-9d06555e0251456d93f8" source="AC-05" target="DO-07" />
+    <archimate:element xsi:type="archimate:AssociationRelationship" id="rel-c0bc7fb303c04fe1ad17" source="DO-01" target="DO-07" />
+    <archimate:element xsi:type="archimate:AssociationRelationship" id="rel-24011170bb3249c6945e" source="DO-07" target="DO-06" />
+    <archimate:element xsi:type="archimate:AssociationRelationship" id="rel-bfe3a510e76d4decb121" source="DO-08" target="DO-06" />
+    <archimate:element xsi:type="archimate:AssociationRelationship" id="rel-089754812f41485b88b1" source="DO-09" target="DO-06" />
+    <archimate:element xsi:type="archimate:AssociationRelationship" id="rel-5c10d55014344381a4d5" source="DO-10" target="DO-06" />
+    <archimate:element xsi:type="archimate:AssociationRelationship" id="rel-edc1c318f2364a46b71e" source="DO-11" target="DO-06" />
+    <archimate:element xsi:type="archimate:RealizationRelationship" id="rel-0e82f872046c4972a2d6" source="AC-02" target="ASV-01" />
+    <archimate:element xsi:type="archimate:RealizationRelationship" id="rel-3317a2a41cd7414e9162" source="AC-06" target="ASV-03" />
+    <archimate:element xsi:type="archimate:RealizationRelationship" id="rel-a3eb1441d245426b83f7" source="AC-07" target="ASV-03" />
+    <archimate:element xsi:type="archimate:RealizationRelationship" id="rel-0ce8a491b4ff47708864" source="AC-10" target="ASV-04" />
+    <archimate:element xsi:type="archimate:ServingRelationship" id="rel-cb320849c1af42efa857" source="TS-01" target="AC-02" />
+    <archimate:element xsi:type="archimate:ServingRelationship" id="rel-2b95287d80bb4c2fa278" source="TS-02" target="TN-02" />
+    <archimate:element xsi:type="archimate:ServingRelationship" id="rel-9225583bb6214a03bc3e" source="TS-03" target="TN-03" />
+    <archimate:element xsi:type="archimate:ServingRelationship" id="rel-3443bfba1cdc4c5a9074" source="TS-03" target="TN-04" />
+    <archimate:element xsi:type="archimate:ServingRelationship" id="rel-f9e8fbac49a844568569" source="TS-04" target="AC-04" />
+    <archimate:element xsi:type="archimate:ServingRelationship" id="rel-f502d9ef441147fabeb2" source="TS-05" target="TN-02" />
+    <archimate:element xsi:type="archimate:ServingRelationship" id="rel-648246fdec4e4a30a124" source="TS-06" target="TN-04" />
+    <archimate:element xsi:type="archimate:ServingRelationship" id="rel-933d891e299546d69800" source="TN-02" target="AC-01" />
+    <archimate:element xsi:type="archimate:ServingRelationship" id="rel-b8715ae6fe424c7cb5f2" source="TN-03" target="DO-06" />
+    <archimate:element xsi:type="archimate:ServingRelationship" id="rel-488e2086a5e749b89c21" source="TN-04" target="AC-06" />
+    <archimate:element xsi:type="archimate:ServingRelationship" id="rel-1c209fd0f1c341d3a17b" source="TN-01" target="TS-01" />
+    <archimate:element xsi:type="archimate:RealizationRelationship" id="rel-bc7123dff21d42ab9926" source="AR-01" target="AC-01" />
+    <archimate:element xsi:type="archimate:RealizationRelationship" id="rel-5cec9e8ae0c340e89812" source="AR-02" target="TS-04" />
+    <archimate:element xsi:type="archimate:RealizationRelationship" id="rel-791b87d921bc4be79d6c" source="AR-03" target="AC-05" />
+    <archimate:element xsi:type="archimate:RealizationRelationship" id="rel-f0918808f26f4a96a490" source="AR-04" target="AC-06" />
+    <archimate:element xsi:type="archimate:RealizationRelationship" id="rel-69008f34d5524215a43e" source="WP-01" target="DL-01" />
+    <archimate:element xsi:type="archimate:RealizationRelationship" id="rel-9ea418c3dc034ce2a354" source="WP-02" target="DL-01" />
+    <archimate:element xsi:type="archimate:RealizationRelationship" id="rel-841859a4e39f42a1bf91" source="WP-03" target="DL-02" />
+    <archimate:element xsi:type="archimate:RealizationRelationship" id="rel-f63e4dca04b64a3eb749" source="WP-01" target="DL-03" />
+    <archimate:element xsi:type="archimate:FlowRelationship" id="rel-98cfb21f597742558776" source="BP-01" target="BP-02">
+      <archimate:documentation>Информационный обмен между функциями согласно описанию предметной области.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:FlowRelationship" id="rel-7e457dc83fde4fd895c3" source="BP-01" target="BP-03">
+      <archimate:documentation>Информационный обмен между функциями согласно описанию предметной области.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:FlowRelationship" id="rel-2551344122d8456ebfc4" source="BP-02" target="BP-01">
+      <archimate:documentation>Информационный обмен между функциями согласно описанию предметной области.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:FlowRelationship" id="rel-ca974a9b066443739a2d" source="BP-02" target="BP-04">
+      <archimate:documentation>Информационный обмен между функциями согласно описанию предметной области.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:FlowRelationship" id="rel-fc227011b4c246e2ab76" source="BP-03" target="BP-04">
+      <archimate:documentation>Информационный обмен между функциями согласно описанию предметной области.</archimate:documentation>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:FlowRelationship" id="rel-35686fb3a4374a8399e5" source="BP-04" target="BP-02">
+      <archimate:documentation>Информационный обмен между функциями согласно описанию предметной области.</archimate:documentation>
+    </archimate:element>
+  </archimate:folder>
+  <archimate:folder name="Views" id="id-a1800d617b48477ca2e03c6c" type="diagrams">
+    <archimate:element xsi:type="archimate:ArchimateDiagramModel" name="01 — Цели и заинтересованные стороны" id="id-263d9e5e00d143148dbf7397">
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-d367f1ab7fde4ea9895d61ac" archimateElement="ST-01">
+        <archimate:bounds x="20" y="30" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-3b6199204f194afcaf9c5283" source="id-d367f1ab7fde4ea9895d61ac" target="id-ec53f6758eeb43daaeac7b08" archimateRelationship="rel-5099d8616a2a4a158513" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-212b0a3efadc4793b639e14f" archimateElement="DR-01">
+        <archimate:bounds x="210" y="30" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-327de491b9084b879a273160" source="id-212b0a3efadc4793b639e14f" target="id-ec53f6758eeb43daaeac7b08" archimateRelationship="rel-39e0dba8a7b0409c9829" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-43ba8066dcd24cb785705f10" archimateElement="AS-01">
+        <archimate:bounds x="400" y="30" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-eb1967a32fc4420ba853324a" source="id-43ba8066dcd24cb785705f10" target="id-ec53f6758eeb43daaeac7b08" archimateRelationship="rel-12fa959f90d14c3da943" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-ec53f6758eeb43daaeac7b08" archimateElement="G-01" targetConnections="id-3b6199204f194afcaf9c5283 id-327de491b9084b879a273160 id-eb1967a32fc4420ba853324a">
+        <archimate:bounds x="20" y="145" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-d5ce3c3bb1ff4b04be398600" source="id-ec53f6758eeb43daaeac7b08" target="id-8dd62fafa854482fb0803460" archimateRelationship="rel-dc93a7669da94e2188c2" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-8f1f91f62b0745b8af947246" source="id-ec53f6758eeb43daaeac7b08" target="id-0afe147295d647edb418675f" archimateRelationship="rel-2f71c0df9b3d41bcb07a" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-8dd62fafa854482fb0803460" archimateElement="G-02" targetConnections="id-d5ce3c3bb1ff4b04be398600">
+        <archimate:bounds x="210" y="145" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-0afe147295d647edb418675f" archimateElement="G-03" targetConnections="id-8f1f91f62b0745b8af947246">
+        <archimate:bounds x="400" y="145" width="170" height="68" />
+      </archimate:child>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ArchimateDiagramModel" name="02 — Бизнес-архитектура сети кофеен" id="id-26f18a976b4948009f7fbeab">
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-9ca6868c746846bf99b51d84" archimateElement="BA-01">
+        <archimate:bounds x="20" y="30" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-ef9c6a11b6064b459dd06083" source="id-9ca6868c746846bf99b51d84" target="id-a102eb8586d64d18a1a4c0c0" archimateRelationship="rel-b062ccf1cf874aa8aa12" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-69b4cc3f288b46f18f6c8ffc" archimateElement="BA-02">
+        <archimate:bounds x="210" y="30" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-cc559db21bbc421ba1613f4c" source="id-69b4cc3f288b46f18f6c8ffc" target="id-a102eb8586d64d18a1a4c0c0" archimateRelationship="rel-b20b2b6a77894b8aa406" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-9b71bc1d1428446198c3ac86" archimateElement="BA-03">
+        <archimate:bounds x="400" y="30" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-53d0853d20194a05acd9c628" source="id-9b71bc1d1428446198c3ac86" target="id-7ce0cada11c44fbe86c23c76" archimateRelationship="rel-e9e10c2c497743d8836f" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-c0d95c6b5a7649b5b296aa1b" source="id-9b71bc1d1428446198c3ac86" target="id-1b11b75103ba4cd087a8f33b" archimateRelationship="rel-3d9a3254f82c4ff2b925" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-7d8da445f36b4868b26a6406" archimateElement="BA-04">
+        <archimate:bounds x="590" y="30" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-2bfec895fe1b4987bfdcd396" source="id-7d8da445f36b4868b26a6406" target="id-7ce0cada11c44fbe86c23c76" archimateRelationship="rel-33db1b9157a343f5ba29" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-1964fca6926445a2b06044ca" archimateElement="BA-05">
+        <archimate:bounds x="20" y="145" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-b3940eb232c448939fb06bd2" source="id-1964fca6926445a2b06044ca" target="id-df20bee621764323bce740c6" archimateRelationship="rel-1b1bbf2a0a684ef2b784" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-fb5b92fc4f514fe6aa3e1590" archimateElement="BA-06">
+        <archimate:bounds x="210" y="145" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-f1c64943fc26417bb57b1093" source="id-fb5b92fc4f514fe6aa3e1590" target="id-df20bee621764323bce740c6" archimateRelationship="rel-e99f81d31183418d8594" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-ede906b492d044a09f7a6465" archimateElement="BA-07">
+        <archimate:bounds x="400" y="145" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-1dba371a266044c29eb77f82" source="id-ede906b492d044a09f7a6465" target="id-7ce0cada11c44fbe86c23c76" archimateRelationship="rel-11275ecd03ac4ee7aa74" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-04737f97162c4ab0a9917742" archimateElement="BA-08">
+        <archimate:bounds x="590" y="145" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-5bb2f827a3344ac6b901e992" source="id-04737f97162c4ab0a9917742" target="id-3876469557ac4f7da8f8ca91" archimateRelationship="rel-92be21f32e6249009c52" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-a102eb8586d64d18a1a4c0c0" archimateElement="BP-01" targetConnections="id-ef9c6a11b6064b459dd06083 id-cc559db21bbc421ba1613f4c id-88add2200b7b4064a6f94a36">
+        <archimate:bounds x="20" y="260" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-bedd9fcd4fa249c686f723bf" source="id-a102eb8586d64d18a1a4c0c0" target="id-2665f98496f940e5bd883738" archimateRelationship="rel-11f0e26dd71941dbad1c" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-3e7d080d8d004c32902c9189" source="id-a102eb8586d64d18a1a4c0c0" target="id-7ce0cada11c44fbe86c23c76" archimateRelationship="rel-98cfb21f597742558776" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-a512a609872948b8a9a3bca5" source="id-a102eb8586d64d18a1a4c0c0" target="id-3876469557ac4f7da8f8ca91" archimateRelationship="rel-7e457dc83fde4fd895c3" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-7ce0cada11c44fbe86c23c76" archimateElement="BP-02" targetConnections="id-53d0853d20194a05acd9c628 id-2bfec895fe1b4987bfdcd396 id-1dba371a266044c29eb77f82 id-3e7d080d8d004c32902c9189 id-2d55caf3ba774452be0d2873">
+        <archimate:bounds x="210" y="260" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-b8662507e8304eb68df616c6" source="id-7ce0cada11c44fbe86c23c76" target="id-2acf7c5eeace4fc888086e91" archimateRelationship="rel-573b9e9c8fdf45cd89e9" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-88add2200b7b4064a6f94a36" source="id-7ce0cada11c44fbe86c23c76" target="id-a102eb8586d64d18a1a4c0c0" archimateRelationship="rel-2551344122d8456ebfc4" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-e220be49c2db4f8aa5526ac9" source="id-7ce0cada11c44fbe86c23c76" target="id-df20bee621764323bce740c6" archimateRelationship="rel-ca974a9b066443739a2d" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-3876469557ac4f7da8f8ca91" archimateElement="BP-03" targetConnections="id-5bb2f827a3344ac6b901e992 id-a512a609872948b8a9a3bca5">
+        <archimate:bounds x="400" y="260" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-722eb8b35da349ce8ca6d44f" source="id-3876469557ac4f7da8f8ca91" target="id-df20bee621764323bce740c6" archimateRelationship="rel-fc227011b4c246e2ab76" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-df20bee621764323bce740c6" archimateElement="BP-04" targetConnections="id-b3940eb232c448939fb06bd2 id-f1c64943fc26417bb57b1093 id-e220be49c2db4f8aa5526ac9 id-722eb8b35da349ce8ca6d44f">
+        <archimate:bounds x="590" y="260" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-085a00a804e24ba2bf4a1104" source="id-df20bee621764323bce740c6" target="id-6b3b1c134e514d469ba36b10" archimateRelationship="rel-d897d4a14fe94305b205" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-2d55caf3ba774452be0d2873" source="id-df20bee621764323bce740c6" target="id-7ce0cada11c44fbe86c23c76" archimateRelationship="rel-35686fb3a4374a8399e5" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-1b11b75103ba4cd087a8f33b" archimateElement="BP-05" targetConnections="id-c0d95c6b5a7649b5b296aa1b">
+        <archimate:bounds x="20" y="375" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-2665f98496f940e5bd883738" archimateElement="BS-01" targetConnections="id-bedd9fcd4fa249c686f723bf">
+        <archimate:bounds x="210" y="375" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-6b3b1c134e514d469ba36b10" archimateElement="BS-02" targetConnections="id-085a00a804e24ba2bf4a1104">
+        <archimate:bounds x="400" y="375" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-2acf7c5eeace4fc888086e91" archimateElement="BS-03" targetConnections="id-b8662507e8304eb68df616c6">
+        <archimate:bounds x="590" y="375" width="170" height="68" />
+      </archimate:child>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ArchimateDiagramModel" name="03 — Прикладная архитектура монолита" id="id-7bfb2014529145f8804bc464">
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-68089f3a53da486c93fb3c44" archimateElement="AC-01">
+        <archimate:bounds x="20" y="30" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-24b999cf4ae24cab8e1d4c2d" source="id-68089f3a53da486c93fb3c44" target="id-eb1c66a2819c43e88c8e8088" archimateRelationship="rel-147d24bc340d40be959a" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-ca6c4cc8670a4a768f0349bc" source="id-68089f3a53da486c93fb3c44" target="id-f64b94e534694d35a9d47d5e" archimateRelationship="rel-73dd8fd3764d4b298732" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-13380f5d04d04769ad683ff1" source="id-68089f3a53da486c93fb3c44" target="id-cc1d419fa2e243eb921a806e" archimateRelationship="rel-dff4fbf42fdd4b099df3" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-e8c4c5d7524846bea24fc9a1" source="id-68089f3a53da486c93fb3c44" target="id-af22ae63875f47929963628a" archimateRelationship="rel-bae2c481582c4fc884be" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-94845a74e3b349da8cbcef9b" source="id-68089f3a53da486c93fb3c44" target="id-99a7a885ee3e4509b615b73f" archimateRelationship="rel-b448577572524426a22c" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-f64b94e534694d35a9d47d5e" archimateElement="AC-02" targetConnections="id-ca6c4cc8670a4a768f0349bc">
+        <archimate:bounds x="210" y="30" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-70e356627c364600bac26ac1" source="id-f64b94e534694d35a9d47d5e" target="id-eb1c66a2819c43e88c8e8088" archimateRelationship="rel-0e82f872046c4972a2d6" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-cc1d419fa2e243eb921a806e" archimateElement="AC-03" targetConnections="id-13380f5d04d04769ad683ff1">
+        <archimate:bounds x="400" y="30" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-5987be28d9204d538ea14b69" source="id-cc1d419fa2e243eb921a806e" target="id-27980cd0524b4bc78b789ed3" archimateRelationship="rel-18499b930b5a4d969327" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-1b8ff69c8b2947009ef8e100" source="id-cc1d419fa2e243eb921a806e" target="id-69a75503d0824ba2b5e7ffad" archimateRelationship="rel-f3b71eda1bf74d99b08c" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-1c2f29a421c54c0f81d7d1b3" source="id-cc1d419fa2e243eb921a806e" target="id-ff4caa0fcf8d4375b3acc7a1" archimateRelationship="rel-f565ff03fcb144e98057" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-464ceb1f5cc040649926cc6a" source="id-cc1d419fa2e243eb921a806e" target="id-428cc2a1df234f2dbeaa00f2" archimateRelationship="rel-8bd9b1b6db364f968b73" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-30655a88c5774a41b7764307" source="id-cc1d419fa2e243eb921a806e" target="id-0ec03e23577745e38ba22530" archimateRelationship="rel-c6f4c164ad9c444ebb0e" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-e89fb2d948a240158c5ed73b" source="id-cc1d419fa2e243eb921a806e" target="id-247c858851724579aa909f09" archimateRelationship="rel-e8d787a6d0814e039ec7" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-af22ae63875f47929963628a" archimateElement="AC-04" targetConnections="id-e8c4c5d7524846bea24fc9a1">
+        <archimate:bounds x="590" y="30" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-99a7a885ee3e4509b615b73f" archimateElement="AC-05" targetConnections="id-94845a74e3b349da8cbcef9b">
+        <archimate:bounds x="20" y="145" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-0323466aa6c546679f439704" archimateElement="AC-06" targetConnections="id-3ad58ee502a7439fbade7a6b">
+        <archimate:bounds x="210" y="145" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-e6687503dacc4651a2e76b87" source="id-0323466aa6c546679f439704" target="id-d046c55165a341279e9bab90" archimateRelationship="rel-3317a2a41cd7414e9162" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-27980cd0524b4bc78b789ed3" archimateElement="AC-07" targetConnections="id-5987be28d9204d538ea14b69">
+        <archimate:bounds x="400" y="145" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-2af91c50ba5d4306ad709a20" source="id-27980cd0524b4bc78b789ed3" target="id-d046c55165a341279e9bab90" archimateRelationship="rel-a3eb1441d245426b83f7" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-69a75503d0824ba2b5e7ffad" archimateElement="AC-08" targetConnections="id-1b8ff69c8b2947009ef8e100">
+        <archimate:bounds x="590" y="145" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-d1dd361e11b94e949924d457" source="id-69a75503d0824ba2b5e7ffad" target="id-18b54d3502cf491fbf2a649e" archimateRelationship="rel-80da0098b6fc445dab2c" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-ff4caa0fcf8d4375b3acc7a1" archimateElement="AC-09" targetConnections="id-1c2f29a421c54c0f81d7d1b3">
+        <archimate:bounds x="20" y="260" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-428cc2a1df234f2dbeaa00f2" archimateElement="AC-10" targetConnections="id-464ceb1f5cc040649926cc6a">
+        <archimate:bounds x="210" y="260" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-ed2f5c79263b414188c52cd5" source="id-428cc2a1df234f2dbeaa00f2" target="id-a5418b8d01ce48b2bedd4d02" archimateRelationship="rel-d7dbc697fda44ef2adb5" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-cbe976f62b7c43f1b12ff311" source="id-428cc2a1df234f2dbeaa00f2" target="id-a5418b8d01ce48b2bedd4d02" archimateRelationship="rel-0ce8a491b4ff47708864" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-0ec03e23577745e38ba22530" archimateElement="AC-11" targetConnections="id-30655a88c5774a41b7764307">
+        <archimate:bounds x="400" y="260" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-247c858851724579aa909f09" archimateElement="AC-12" targetConnections="id-e89fb2d948a240158c5ed73b">
+        <archimate:bounds x="590" y="260" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-6c2c450da484489f972eafd7" source="id-247c858851724579aa909f09" target="id-d046c55165a341279e9bab90" archimateRelationship="rel-78e316ea8a7843419d0b" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-3ad58ee502a7439fbade7a6b" source="id-247c858851724579aa909f09" target="id-0323466aa6c546679f439704" archimateRelationship="rel-5b43eff3c87d450b945e" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-eb1c66a2819c43e88c8e8088" archimateElement="ASV-01" targetConnections="id-24b999cf4ae24cab8e1d4c2d id-70e356627c364600bac26ac1">
+        <archimate:bounds x="20" y="375" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-18b54d3502cf491fbf2a649e" archimateElement="ASV-02" targetConnections="id-d1dd361e11b94e949924d457">
+        <archimate:bounds x="210" y="375" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-d046c55165a341279e9bab90" archimateElement="ASV-03" targetConnections="id-6c2c450da484489f972eafd7 id-e6687503dacc4651a2e76b87 id-2af91c50ba5d4306ad709a20">
+        <archimate:bounds x="400" y="375" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-a5418b8d01ce48b2bedd4d02" archimateElement="ASV-04" targetConnections="id-ed2f5c79263b414188c52cd5 id-cbe976f62b7c43f1b12ff311">
+        <archimate:bounds x="590" y="375" width="170" height="68" />
+      </archimate:child>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ArchimateDiagramModel" name="04 — Потоки данных и аналитическая схема" id="id-6cb10989de9b4199bfc26f55">
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-e734fec29bc04692810c65f9" archimateElement="DO-01">
+        <archimate:bounds x="20" y="30" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-1e91762a0b2f4f2997693860" source="id-e734fec29bc04692810c65f9" target="id-7ed482c69faa492bb6748b35" archimateRelationship="rel-c0bc7fb303c04fe1ad17" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-529dd0af762c44e68447594a" archimateElement="DO-02">
+        <archimate:bounds x="210" y="30" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-2289702de6dc4c09b70dae95" archimateElement="DO-03">
+        <archimate:bounds x="400" y="30" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-9d13643e4b6a4691a6ec4bd0" archimateElement="DO-04">
+        <archimate:bounds x="590" y="30" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-2e496eb04f3242ccad79a821" archimateElement="DO-05">
+        <archimate:bounds x="20" y="145" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-ea510310dd38485184261bc2" archimateElement="DO-06" targetConnections="id-6e2a21d26cf64b3db95d26d5 id-78cdf7324a914e2c96b30443 id-034e3d8b62c3472cb308334c id-ab186112b2d245cc9e2c2bab id-b54f09878b344af8b1f92bcd id-b434bc54c6274a3cb7befc20">
+        <archimate:bounds x="210" y="145" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-7ed482c69faa492bb6748b35" archimateElement="DO-07" targetConnections="id-8245c8e890ca4c4888730af9 id-1e91762a0b2f4f2997693860">
+        <archimate:bounds x="400" y="145" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-78cdf7324a914e2c96b30443" source="id-7ed482c69faa492bb6748b35" target="id-ea510310dd38485184261bc2" archimateRelationship="rel-24011170bb3249c6945e" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-9f2b175966684de785343273" archimateElement="DO-08">
+        <archimate:bounds x="590" y="145" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-034e3d8b62c3472cb308334c" source="id-9f2b175966684de785343273" target="id-ea510310dd38485184261bc2" archimateRelationship="rel-bfe3a510e76d4decb121" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-b24e15c9de074ddb98c1c054" archimateElement="DO-09">
+        <archimate:bounds x="20" y="260" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-ab186112b2d245cc9e2c2bab" source="id-b24e15c9de074ddb98c1c054" target="id-ea510310dd38485184261bc2" archimateRelationship="rel-089754812f41485b88b1" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-64935a7f84074f7aae501240" archimateElement="DO-10">
+        <archimate:bounds x="210" y="260" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-b54f09878b344af8b1f92bcd" source="id-64935a7f84074f7aae501240" target="id-ea510310dd38485184261bc2" archimateRelationship="rel-5c10d55014344381a4d5" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-926dddc86c754c3b86188cbe" archimateElement="DO-11">
+        <archimate:bounds x="400" y="260" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-b434bc54c6274a3cb7befc20" source="id-926dddc86c754c3b86188cbe" target="id-ea510310dd38485184261bc2" archimateRelationship="rel-edc1c318f2364a46b71e" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-489eba37e0134013af823541" archimateElement="DO-12" targetConnections="id-4080846c842e4533b84eefb7 id-131d5d9139a74653a7892233">
+        <archimate:bounds x="590" y="260" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-24961076068049a0b6932a65" archimateElement="AC-05">
+        <archimate:bounds x="20" y="375" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-6e2a21d26cf64b3db95d26d5" source="id-24961076068049a0b6932a65" target="id-ea510310dd38485184261bc2" archimateRelationship="rel-429d8adfcc184854a8eb" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-8245c8e890ca4c4888730af9" source="id-24961076068049a0b6932a65" target="id-7ed482c69faa492bb6748b35" archimateRelationship="rel-9d06555e0251456d93f8" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-89e7e56e4b8544399d6e1b18" archimateElement="AC-07">
+        <archimate:bounds x="210" y="375" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-131d5d9139a74653a7892233" source="id-89e7e56e4b8544399d6e1b18" target="id-489eba37e0134013af823541" archimateRelationship="rel-bd608f3f2a7e4e0eb443" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-d229a5f9080340eeab22fdc7" archimateElement="AC-12">
+        <archimate:bounds x="400" y="375" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-4080846c842e4533b84eefb7" source="id-d229a5f9080340eeab22fdc7" target="id-489eba37e0134013af823541" archimateRelationship="rel-b31df9ffac0348bc9312" />
+      </archimate:child>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ArchimateDiagramModel" name="05 — Технологическая архитектура" id="id-24c0e8591aee4de0a40835a7">
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-d815981b011b4af9a147e63b" archimateElement="TN-01">
+        <archimate:bounds x="20" y="30" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-6ed363afa9e5449e8200e4fc" source="id-d815981b011b4af9a147e63b" target="id-d9d887e6adc04fa3842688d2" archimateRelationship="rel-1c209fd0f1c341d3a17b" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-d9d887e6adc04fa3842688d2" archimateElement="TS-01" targetConnections="id-6ed363afa9e5449e8200e4fc">
+        <archimate:bounds x="210" y="30" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-f744600f78bb497081e0c21c" archimateElement="TN-02" targetConnections="id-23536641118d45578aca644f id-83a61aac90144d4280ba760c">
+        <archimate:bounds x="400" y="30" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-6735894102ea433c94dd0893" source="id-f744600f78bb497081e0c21c" target="id-832b6bb1c7ea4a4295ba6a06" archimateRelationship="rel-933d891e299546d69800" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-0b5fcc0c732f4a5fa14bf9de" archimateElement="TS-02">
+        <archimate:bounds x="590" y="30" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-23536641118d45578aca644f" source="id-0b5fcc0c732f4a5fa14bf9de" target="id-f744600f78bb497081e0c21c" archimateRelationship="rel-2b95287d80bb4c2fa278" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-75275548a8ed4c76865cad1a" archimateElement="TS-03">
+        <archimate:bounds x="20" y="145" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-263498a756fe4e75b7ba94d8" source="id-75275548a8ed4c76865cad1a" target="id-a789696329e847558e97e85f" archimateRelationship="rel-9225583bb6214a03bc3e" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-bc03075a864f41bfa3f8ea85" source="id-75275548a8ed4c76865cad1a" target="id-3d88080caad342d299027999" archimateRelationship="rel-3443bfba1cdc4c5a9074" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-a789696329e847558e97e85f" archimateElement="TN-03" targetConnections="id-263498a756fe4e75b7ba94d8">
+        <archimate:bounds x="210" y="145" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-d687444ae5b047e2a8057f05" archimateElement="TS-04" targetConnections="id-fbcf84f8ef404c0a83e18c86">
+        <archimate:bounds x="400" y="145" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-3d88080caad342d299027999" archimateElement="TN-04" targetConnections="id-bc03075a864f41bfa3f8ea85 id-d418d737349a482095ffbf5b">
+        <archimate:bounds x="590" y="145" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-c33c349d258f4078986e30c9" source="id-3d88080caad342d299027999" target="id-7d69fdd752f4464a8233a078" archimateRelationship="rel-488e2086a5e749b89c21" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-24fd93b4737449fc9cda415e" archimateElement="TS-06">
+        <archimate:bounds x="20" y="260" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-d418d737349a482095ffbf5b" source="id-24fd93b4737449fc9cda415e" target="id-3d88080caad342d299027999" archimateRelationship="rel-648246fdec4e4a30a124" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-7f6e33cc6c1844d9832079ed" archimateElement="TS-05">
+        <archimate:bounds x="210" y="260" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-83a61aac90144d4280ba760c" source="id-7f6e33cc6c1844d9832079ed" target="id-f744600f78bb497081e0c21c" archimateRelationship="rel-f502d9ef441147fabeb2" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-832b6bb1c7ea4a4295ba6a06" archimateElement="AC-01" targetConnections="id-6735894102ea433c94dd0893 id-d60dd67a52514dff93f51525">
+        <archimate:bounds x="400" y="260" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-7d69fdd752f4464a8233a078" archimateElement="AC-06" targetConnections="id-c33c349d258f4078986e30c9">
+        <archimate:bounds x="590" y="260" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-e7e2919d795d4a998690c8fc" archimateElement="AR-01">
+        <archimate:bounds x="20" y="375" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-d60dd67a52514dff93f51525" source="id-e7e2919d795d4a998690c8fc" target="id-832b6bb1c7ea4a4295ba6a06" archimateRelationship="rel-bc7123dff21d42ab9926" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-3506ee3f3883429b9b5ef729" archimateElement="AR-02">
+        <archimate:bounds x="210" y="375" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-fbcf84f8ef404c0a83e18c86" source="id-3506ee3f3883429b9b5ef729" target="id-d687444ae5b047e2a8057f05" archimateRelationship="rel-5cec9e8ae0c340e89812" />
+      </archimate:child>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ArchimateDiagramModel" name="06 — Сквозной процесс от продажи до аналитики" id="id-718d67f0a4f442bc92a45ae1">
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-5e5a5551c33b45fd8a16381c" archimateElement="BA-01">
+        <archimate:bounds x="20" y="30" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-bf583db8491747528ac76301" source="id-5e5a5551c33b45fd8a16381c" target="id-d48f6ad91c724cf39cf8f060" archimateRelationship="rel-b062ccf1cf874aa8aa12" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-4048bbb282e9487ab454cbc9" archimateElement="BA-02">
+        <archimate:bounds x="210" y="30" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-1b30b601e13e4c63a8ec2e53" source="id-4048bbb282e9487ab454cbc9" target="id-d48f6ad91c724cf39cf8f060" archimateRelationship="rel-b20b2b6a77894b8aa406" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-d48f6ad91c724cf39cf8f060" archimateElement="BP-01" targetConnections="id-bf583db8491747528ac76301 id-1b30b601e13e4c63a8ec2e53">
+        <archimate:bounds x="400" y="30" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-e3954b6cd21842188de32cf9" archimateElement="DO-01" targetConnections="id-65ed9b1f998643c797fc3fe2">
+        <archimate:bounds x="590" y="30" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-dfdfcd80ec2b465584fb5be4" source="id-e3954b6cd21842188de32cf9" target="id-034fdf933869404087c93a14" archimateRelationship="rel-c0bc7fb303c04fe1ad17" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-3b6e73ae6ee54aa88ccdb46c" archimateElement="AC-08">
+        <archimate:bounds x="20" y="145" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-65ed9b1f998643c797fc3fe2" source="id-3b6e73ae6ee54aa88ccdb46c" target="id-e3954b6cd21842188de32cf9" archimateRelationship="rel-0340f8970a754e2a8b8f" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-d4a79543e0d14ac8898cd7aa" archimateElement="AC-05">
+        <archimate:bounds x="210" y="145" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-1ba9fa9a43db4f698d6d7238" source="id-d4a79543e0d14ac8898cd7aa" target="id-0c3819912bd14cf8b816f734" archimateRelationship="rel-429d8adfcc184854a8eb" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-f2d8d3c003244c22af475ed7" source="id-d4a79543e0d14ac8898cd7aa" target="id-034fdf933869404087c93a14" archimateRelationship="rel-9d06555e0251456d93f8" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-034fdf933869404087c93a14" archimateElement="DO-07" targetConnections="id-f2d8d3c003244c22af475ed7 id-dfdfcd80ec2b465584fb5be4">
+        <archimate:bounds x="400" y="145" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-86336283c3594a5aae16086f" source="id-034fdf933869404087c93a14" target="id-0c3819912bd14cf8b816f734" archimateRelationship="rel-24011170bb3249c6945e" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-0c3819912bd14cf8b816f734" archimateElement="DO-06" targetConnections="id-1ba9fa9a43db4f698d6d7238 id-86336283c3594a5aae16086f">
+        <archimate:bounds x="590" y="145" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-59c444c401d74d4788799022" archimateElement="AC-12">
+        <archimate:bounds x="20" y="260" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-864945e6ae8d4e78a3e39c0d" source="id-59c444c401d74d4788799022" target="id-7edc38218c944e60a7bfd944" archimateRelationship="rel-78e316ea8a7843419d0b" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-7edc38218c944e60a7bfd944" archimateElement="ASV-03" targetConnections="id-864945e6ae8d4e78a3e39c0d">
+        <archimate:bounds x="210" y="260" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-b89005b181f94a099cddc80d" archimateElement="BA-05">
+        <archimate:bounds x="400" y="260" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-4804d7cf4fb04927bf1778bd" archimateElement="BA-06">
+        <archimate:bounds x="590" y="260" width="170" height="68" />
+      </archimate:child>
+    </archimate:element>
+    <archimate:element xsi:type="archimate:ArchimateDiagramModel" name="07 — Реализация и результаты проекта" id="id-991f9de9a1ee4f11add5f52c">
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-b32597a2429d46ef82a08a4e" archimateElement="WP-01">
+        <archimate:bounds x="20" y="30" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-a111e8f442f7462885b5581d" source="id-b32597a2429d46ef82a08a4e" target="id-906a5bc8d9e146378e9ffa7b" archimateRelationship="rel-69008f34d5524215a43e" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-64510e71d43541598904e8f6" source="id-b32597a2429d46ef82a08a4e" target="id-ed3440c855fc4aca83c75d35" archimateRelationship="rel-f63e4dca04b64a3eb749" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-9b61209491fa4d719bcba89f" archimateElement="WP-02">
+        <archimate:bounds x="210" y="30" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-99d03dc9bcb24259b760db56" source="id-9b61209491fa4d719bcba89f" target="id-906a5bc8d9e146378e9ffa7b" archimateRelationship="rel-9ea418c3dc034ce2a354" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-e1eed97bf987491f9a3bf9af" archimateElement="WP-03">
+        <archimate:bounds x="400" y="30" width="170" height="68" />
+        <archimate:sourceConnection xsi:type="archimate:Connection" id="id-3565300a414b44039b8fe63a" source="id-e1eed97bf987491f9a3bf9af" target="id-6d9c355e0e304854ac6842b3" archimateRelationship="rel-841859a4e39f42a1bf91" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-906a5bc8d9e146378e9ffa7b" archimateElement="DL-01" targetConnections="id-a111e8f442f7462885b5581d id-99d03dc9bcb24259b760db56">
+        <archimate:bounds x="20" y="145" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-6d9c355e0e304854ac6842b3" archimateElement="DL-02" targetConnections="id-3565300a414b44039b8fe63a">
+        <archimate:bounds x="210" y="145" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-ed3440c855fc4aca83c75d35" archimateElement="DL-03" targetConnections="id-64510e71d43541598904e8f6">
+        <archimate:bounds x="400" y="145" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-3219f10ffb624103b978ea5f" archimateElement="TN-02">
+        <archimate:bounds x="20" y="260" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-5b227fbfd9104d21ac6c0566" archimateElement="TN-03">
+        <archimate:bounds x="210" y="260" width="170" height="68" />
+      </archimate:child>
+      <archimate:child xsi:type="archimate:DiagramObject" id="id-84d79b6b156a45a5ba7f0c46" archimateElement="TN-04">
+        <archimate:bounds x="400" y="260" width="170" height="68" />
+      </archimate:child>
+    </archimate:element>
+  </archimate:folder>
+</archimate:ArchimateModel>
